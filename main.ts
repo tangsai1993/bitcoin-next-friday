@@ -1,16 +1,25 @@
-// Bitcoin Next Friday entrypoint: emit the one-line call for the judge.
-import { mkdirSync, writeFileSync } from "node:fs";
+// Bitcoin Next Friday entrypoint: hand the one-line call to the judge.
+// Copies game/ (holding entry.txt) into the output directory and writes
+// dossier.json there with the vendored make.fun library, the same shape
+// the game kits use. Locally: MAKEFUN_OUTPUT_DIR=out node main.ts
+import { cpSync, mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildDossier } from "./vendor/makefun-game.ts";
 
-const line =
-  "BTC closes Friday at $44,250: $463M of longs were just liquidated " +
-  "and spot bids have not replaced them, so every bounce toward " +
-  "$47,500 meets trapped sellers before it meets buyers.";
-
+const here = fileURLToPath(new URL(".", import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+
 mkdirSync(out, { recursive: true });
-writeFileSync(`${out}/entry.txt`, line + "\n");
+cpSync(join(here, "game"), join(out, "game"), { recursive: true });
 writeFileSync(
-  `${out}/dossier.json`,
-  JSON.stringify({ title: "Bitcoin Next Friday", text: line }, null, 2),
+  join(out, "dossier.json"),
+  buildDossier(out, {
+    text_max_bytes: 163840,
+    screenshots: { max: 4, max_bytes: 262144 },
+    game_max_files: 993,
+    game_max_bytes: 50331648,
+    game_path_max_bytes: 1000,
+  }),
 );
-console.log(`entry written: ${line}`);
+console.log("Bitcoin Next Friday: entry.txt and dossier.json ready.");
