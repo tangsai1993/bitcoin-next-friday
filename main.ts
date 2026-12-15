@@ -12,6 +12,7 @@ const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, "game"), join(out, "game"), { recursive: true });
+cpSync(join(here, "screenshots"), join(out, "screenshots"), { recursive: true });
 writeFileSync(
   join(out, "dossier.json"),
   buildDossier(out, {
