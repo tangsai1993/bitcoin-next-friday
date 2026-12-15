@@ -5,6 +5,7 @@ Falls back to ./entry.txt when /output is not writable (local preview).
 Basis (2026-12-15 morning CST): BTC ~$45.7K, -4% in 24h, ~$463M long
 liquidations, extreme-fear sentiment; call is a Friday close below spot
 because trapped longs supply bounces toward $47,500.
+Submitted 2026-12-15 after Ta confirmed all three entries.
 """
 import os
 
@@ -16,6 +17,7 @@ LINE = (
 
 
 def main() -> None:
+    """Write the one-line call to the entry output file."""
     try:
         os.makedirs("/output", exist_ok=True)
         with open("/output/entry.txt", "w", encoding="utf-8") as f:
